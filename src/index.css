@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    color: #f5f0e6;
+    font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", "Helvetica Neue",
+      sans-serif;
+    background-color: #031711;
+    background-image:
+      linear-gradient(180deg, rgba(18, 55, 42, 0.78), rgba(2, 15, 12, 0.98)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 取消选中高亮,适合触屏展示 */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .app-shell {
+    min-height: 100%;
+  }
+
+  .top-bar {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(5, 25, 19, 0.72);
+    backdrop-filter: blur(18px) saturate(115%);
+    padding: 0.65rem 0.75rem;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212, 175, 55, 0.32);
+    border-radius: 8px;
+    background: rgba(212, 175, 55, 0.08);
+  }
+
+  /* 倒计时巨型数字 */
+  .timer-digits {
+    @apply font-mono font-black;
+    letter-spacing: 0;
+    line-height: 0.9;
+    min-width: 5ch;
+    text-align: center;
+    text-shadow: none;
+  }
+
+  .timer-digits--warning {
+    color: #ff5a5a;
+    text-shadow: none;
+  }
+
+  /* 牌桌面板:半透明深色玻璃 */
+  .panel {
+    @apply rounded-lg border border-white/10;
+    background: rgba(6, 28, 22, 0.58);
+    backdrop-filter: blur(18px) saturate(112%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  }
+
+  .start-panel,
+  .timer-panel {
+    position: relative;
+    overflow: hidden;
+    background: rgba(6, 28, 22, 0.62);
+  }
+
+  .timer-panel::before,
+  .start-panel::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 34%);
+    opacity: 1;
+  }
+
+  .start-panel > *,
+  .timer-panel > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 主按钮 */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3
+      font-semibold transition-all duration-150 select-none
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40;
+    box-sizing: border-box;
+    height: 3.25rem;
+    min-width: 9.25rem;
+    border: 0;
+    line-height: 1;
+    transform: translateY(0);
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+
+  .btn-primary {
+    color: #1a1a1a;
+    background: #e4c764;
+    box-shadow: none;
+  }
+  .btn-primary:hover {
+    background: #efd77a;
+  }
+
+  .btn-ghost {
+    color: rgba(255, 251, 235, 0.9);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-danger {
+    color: #fee2e2;
+    background: rgba(127, 29, 29, 0.35);
+  }
+
+  .btn-danger:hover {
+    background: rgba(127, 29, 29, 0.5);
+  }
+
+  .toolbar-button {
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.052);
+    backdrop-filter: blur(12px) saturate(110%);
+    box-sizing: border-box;
+    border: 0;
+    height: 3.25rem;
+    min-width: 7.5rem;
+    line-height: 1;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .toolbar-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .toolbar-button.icon-button {
+    height: 2.25rem;
+    min-width: 2.25rem;
+    width: 2.25rem;
+  }
+
+  .toolbar-button:active {
+    transform: translateY(1px);
+  }
+
+  /* 标签胶囊 */
+  .chip-label {
+    @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.065);
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .chip-label--level {
+    background: rgba(212, 175, 55, 0.13);
+    color: #ffe9a3;
+  }
+
+  .chip-label--break {
+    background: rgba(16, 185, 129, 0.14);
+    color: #a7f3d0;
+  }
+
+  .blind-card {
+    min-height: 13.5rem;
+    padding: 1.55rem;
+    text-align: center;
+  }
+
+  .blind-card--next {
+    opacity: 0.82;
+  }
+
+  .blind-card__label {
+    color: rgba(253, 230, 138, 0.54);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .control-deck {
+    border-radius: 8px;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+  }
+
+  .paused-badge {
+    border: 1px solid rgba(253, 230, 138, 0.18);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.34);
+    padding: 0.45rem 0.8rem;
+  }
+
+  .level-range {
+    height: 0.45rem;
+  }
+
+  .break-overlay {
+    background: #031711;
+    background-image:
+      linear-gradient(180deg, rgba(12, 42, 32, 0.82), rgba(3, 18, 14, 1)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  .level-flash-card {
+    width: 100%;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 8px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent),
+      rgba(6, 28, 22, 0.82);
+    backdrop-filter: blur(18px) saturate(112%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    padding: 1.25rem 1.6rem;
+  }
+
+  /* 进度条流光 */
+  .progress-fill {
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.45) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: #d4af37;
+  }
+  /* 隐藏滚动条但保留滚动 */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
