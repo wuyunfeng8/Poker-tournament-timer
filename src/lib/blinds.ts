@@ -37,6 +37,13 @@ function prettify(target: number): number {
   return chosen;
 }
 
+/** 找到大于当前小盲的下一档常规面额,用于避免正式级别重复。 */
+function nextPrettySmallBlind(current: number): number {
+  const next = PRETTY_SMALL_BLINDS.find((v) => v > current);
+  if (next) return next;
+  return Math.ceil((current + 1) / 25) * 25;
+}
+
 /** 各阶段的递增倍率 */
 function growthFactor(level: number): number {
   if (level <= 4) return 1.5; // 前期温和
@@ -111,12 +118,18 @@ export function generateBlinds(params: StructureParams): BlindLevel[] {
 
   const result: BlindLevel[] = [];
   let seq = 1; // 连续序号(正式级别 + 休息级别共用)
+  let lastFormalSmall = 0;
 
   for (let lv = 1; lv <= levelCount; lv++) {
     const target = targetSmallBlind(startSmallBlind, lv);
-    const small = prettify(target);
+    const prettySmall = prettify(target);
+    const small =
+      prettySmall > lastFormalSmall
+        ? prettySmall
+        : nextPrettySmallBlind(lastFormalSmall);
     const big = small * 2;
     const ante = anteFor(lv, big);
+    lastFormalSmall = small;
 
     result.push({
       level: seq++,
@@ -140,6 +153,49 @@ export function generateBlinds(params: StructureParams): BlindLevel[] {
   }
 
   return result;
+}
+
+/** 修复旧数据或手动数据中的重复正式盲注,休息级沿用最近的正式盲注。 */
+export function repairBlindProgression(blinds: BlindLevel[]): BlindLevel[] {
+  let lastFormalSmall = 0;
+  let lastFormalBig = 0;
+  let lastFormalAnte = 0;
+  let formalLevel = 0;
+
+  return blinds.map((level, index) => {
+    if (level.isBreak) {
+      return {
+        ...level,
+        level: index + 1,
+        smallBlind: lastFormalSmall || level.smallBlind,
+        bigBlind: lastFormalBig || level.bigBlind,
+        ante: lastFormalAnte || level.ante,
+        isBreak: true,
+      };
+    }
+
+    formalLevel += 1;
+    const originalSmall = level.smallBlind;
+    const small =
+      originalSmall > lastFormalSmall
+        ? originalSmall
+        : nextPrettySmallBlind(lastFormalSmall);
+    const changed = small !== originalSmall;
+    const big = changed ? small * 2 : level.bigBlind;
+    const ante = changed ? anteFor(formalLevel, big) : level.ante;
+
+    lastFormalSmall = small;
+    lastFormalBig = big;
+    lastFormalAnte = ante;
+
+    return {
+      ...level,
+      level: index + 1,
+      smallBlind: small,
+      bigBlind: big,
+      ante,
+    };
+  });
 }
 
 /** 按预设类型生成结构 */

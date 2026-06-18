@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useTournamentStore } from "@/store/tournament";
 import { useTimer } from "@/hooks/useTimer";
+import { useTvRemoteControls } from "@/hooks/useTvRemoteControls";
 import { useWakeLock } from "@/hooks/useWakeLock";
 import { playSound } from "@/hooks/useAudio";
 
 import { SettingsBar } from "@/components/SettingsBar";
 import { MainDisplay } from "@/components/MainDisplay";
+import { TvApp, isTvMode } from "@/components/TvApp";
 import { ConfigPanel } from "@/components/ConfigPanel";
 import { StructureEditor } from "@/components/StructureEditor";
 import { HistoryPanel } from "@/components/HistoryPanel";
@@ -14,8 +16,10 @@ import { LevelUpFlash } from "@/components/LevelUpFlash";
 import { Icon } from "@/components/Icon";
 
 export default function App() {
+  const tvMode = isTvMode();
   // 启动无漂移计时引擎
   useTimer();
+  useTvRemoteControls(tvMode);
 
   const status = useTournamentStore((s) => s.status);
   const config = useTournamentStore((s) => s.config);
@@ -56,6 +60,10 @@ export default function App() {
       if (soundEnabled) playSound("levelUp");
     }
   }, [currentIndex, status, soundEnabled]);
+
+  if (tvMode) {
+    return <TvApp />;
+  }
 
   return (
     <div className="app-shell mx-auto flex min-h-full max-w-[1560px] flex-col gap-5 px-4 py-5 sm:px-6 lg:px-8">

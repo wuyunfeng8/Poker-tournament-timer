@@ -6,6 +6,7 @@ import type {
   TournamentState,
 } from "@/types/tournament";
 import { buildConfig } from "@/config/structures";
+import { repairBlindProgression } from "@/lib/blinds";
 
 const STORAGE_KEY = "poker-clock-state";
 const STRUCTURE_TYPES = ["slow", "regular", "turbo", "superTurbo"] as const;
@@ -48,7 +49,9 @@ function sanitizeBlinds(
       };
     });
 
-  return safe.length > 0 ? safe : fallback.map((level) => ({ ...level }));
+  return safe.length > 0
+    ? repairBlindProgression(safe)
+    : fallback.map((level) => ({ ...level }));
 }
 
 function normalizeConfig(value: unknown): TournamentConfig {
@@ -133,6 +136,10 @@ interface TournamentActions {
   setBlinds: (blinds: BlindLevel[]) => void;
   /** 仅在未开始时,直接重设当前级别索引(预览用) */
   setCurrentIndex: (index: number) => void;
+  /** 比赛中微调当前级别剩余时间 */
+  adjustCurrentSeconds: (deltaSeconds: number) => void;
+  /** 跳转到指定级别,电视端盲注结构页使用 */
+  jumpToLevel: (index: number) => void;
 }
 
 export type TournamentStore = TournamentState & TournamentActions;
@@ -313,6 +320,48 @@ export const useTournamentStore = create<TournamentStore>()(
         set({
           currentIndex: clamped,
           secondsRemaining: levelTotalSeconds(s.config.blinds[clamped]),
+        });
+      },
+
+      adjustCurrentSeconds: (deltaSeconds) => {
+        const s = get();
+        if (s.status === "idle" || s.status === "finished") return;
+        const nextSeconds = Math.max(
+          1,
+          s.secondsRemaining + Math.round(deltaSeconds),
+        );
+        set({
+          secondsRemaining: nextSeconds,
+          levelEndsAt:
+            s.status === "running" ? Date.now() + nextSeconds * 1000 : null,
+        });
+      },
+
+      jumpToLevel: (index) => {
+        const s = get();
+        const clamped = clampIndex(index, s.config.blinds);
+
+        if (s.status === "idle") {
+          set({
+            currentIndex: clamped,
+            secondsRemaining: levelTotalSeconds(s.config.blinds[clamped]),
+          });
+          return;
+        }
+
+        if (s.status === "finished") return;
+
+        const now = Date.now();
+        const nextLevel = s.config.blinds[clamped];
+        const total = levelTotalSeconds(nextLevel);
+        const wasPaused = s.status === "paused";
+        set({
+          currentIndex: clamped,
+          secondsRemaining: total,
+          levelStartedAt: now,
+          levelEndsAt: wasPaused ? null : now + total * 1000,
+          status: wasPaused ? "paused" : "running",
+          history: pushHistory(s, now),
         });
       },
 

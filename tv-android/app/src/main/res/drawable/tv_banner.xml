@@ -1,0 +1,19 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#04110D" />
+        </shape>
+    </item>
+    <item android:gravity="center">
+        <vector
+            android:width="120dp"
+            android:height="120dp"
+            android:viewportWidth="120"
+            android:viewportHeight="120">
+            <path
+                android:fillColor="#E4C764"
+                android:pathData="M60,16C45,30 31,43 31,59c0,11 8,20 19,20c4,0 8,-2 11,-5c-1,10 -7,20 -16,30h30c-9,-10 -15,-20 -16,-30c3,3 7,5 11,5c11,0 19,-9 19,-20C89,43 75,30 60,16z" />
+        </vector>
+    </item>
+</layer-list>
+

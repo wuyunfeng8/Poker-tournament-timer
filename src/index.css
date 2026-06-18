@@ -113,6 +113,19 @@
   .btn:active {
     transform: translateY(1px) scale(0.99);
   }
+  .btn:focus-visible,
+  .toolbar-button:focus-visible,
+  .level-range:focus-visible {
+    outline: 2px solid rgba(245, 211, 113, 0.95);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 6px rgba(245, 211, 113, 0.15);
+  }
+
+  .btn:focus-visible,
+  .toolbar-button:focus-visible {
+    transform: translateY(-1px);
+  }
+
   .btn:disabled {
     cursor: not-allowed;
     opacity: 0.48;
@@ -254,6 +267,1076 @@
       rgba(255, 255, 255, 0) 100%
     );
     background-size: 200% 100%;
+  }
+
+  .is-tv-app {
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 10%, rgba(228, 199, 100, 0.11), transparent 30%),
+      linear-gradient(135deg, #020906 0%, #052017 42%, #020a08 100%);
+  }
+
+  .is-tv-app button,
+  .is-tv-app [data-tv-focus] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tv-shell {
+    box-sizing: border-box;
+    min-height: 100vh;
+    width: 100vw;
+    color: #fff7df;
+  }
+
+  .tv-start-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(440px, 0.88fr);
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .tv-game-screen {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 1rem;
+    padding: clamp(1.25rem, 2.6vw, 2.7rem);
+  }
+
+  .tv-hero-panel,
+  .tv-control-panel,
+  .tv-blind-panel,
+  .tv-finished-card {
+    border-radius: 12px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 38%),
+      rgba(5, 29, 22, 0.82);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  .tv-hero-panel {
+    display: flex;
+    min-height: calc(100vh - clamp(3rem, 6vw, 6rem));
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .tv-control-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: clamp(1.25rem, 2.2vw, 2rem);
+  }
+
+  .tv-brand-row,
+  .tv-game-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .tv-brand-mark {
+    display: grid;
+    height: 5rem;
+    width: 5rem;
+    place-items: center;
+    border-radius: 16px;
+    background: #e4c764;
+    color: #11140d;
+  }
+
+  .tv-kicker,
+  .tv-section-label,
+  .tv-start-summary span,
+  .tv-level-preview span,
+  .tv-blind-panel span,
+  .tv-stepper-value span {
+    color: rgba(255, 247, 223, 0.55);
+    font-size: clamp(0.8rem, 1.1vw, 1rem);
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  .tv-brand-row h1,
+  .tv-finished-card h1 {
+    margin: 0.2rem 0 0;
+    font-size: clamp(2.8rem, 5vw, 5.6rem);
+    font-weight: 900;
+    line-height: 0.95;
+  }
+
+  .tv-start-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .tv-start-summary div,
+  .tv-level-preview {
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 1rem;
+  }
+
+  .tv-start-summary strong {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: clamp(1.3rem, 2vw, 2.2rem);
+    font-weight: 900;
+  }
+
+  .tv-level-preview strong {
+    display: block;
+    margin-top: 0.55rem;
+    font-size: clamp(3rem, 6.8vw, 7.2rem);
+    font-weight: 950;
+    line-height: 0.9;
+  }
+
+  .tv-level-preview em,
+  .tv-blind-panel em {
+    display: block;
+    margin-top: 0.8rem;
+    color: #e4c764;
+    font-style: normal;
+    font-weight: 850;
+  }
+
+  .tv-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tv-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 4.75rem;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff7df;
+    font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+    font-weight: 900;
+    line-height: 1;
+    outline: none;
+    overflow: visible;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .tv-button:disabled {
+    opacity: 0.36;
+  }
+
+  .tv-button:focus,
+  .tv-button:focus-visible,
+  .tv-button[data-tv-selected="true"] {
+    background: #e4c764;
+    color: #11140d;
+    transform: translateY(-2px) scale(1.035);
+    box-shadow:
+      0 0 0 5px rgba(228, 199, 100, 0.38),
+      0 0 0 11px rgba(228, 199, 100, 0.14),
+      inset 0 0 0 2px rgba(17, 20, 13, 0.12);
+  }
+
+  .tv-button[data-tv-selected="true"]::after {
+    content: "选中";
+    position: absolute;
+    left: 0.8rem;
+    top: -0.72rem;
+    border-radius: 999px;
+    background: #fff7df;
+    color: #11140d;
+    padding: 0.28rem 0.56rem;
+    font-size: 0.78rem;
+    font-weight: 950;
+    line-height: 1;
+    box-shadow: 0 0 0 3px rgba(5, 29, 22, 0.92);
+  }
+
+  .tv-button[data-tv-selected="true"] svg {
+    transform: scale(1.08);
+  }
+
+  .tv-button-active {
+    background: rgba(228, 199, 100, 0.24);
+    color: #ffe9a3;
+  }
+
+  .tv-button-active[data-tv-selected="true"] {
+    background: #e4c764;
+    color: #11140d;
+  }
+
+  .tv-square-button {
+    aspect-ratio: 1 / 1;
+    min-height: 5.75rem;
+    width: 5.75rem;
+  }
+
+  .tv-stepper-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .tv-stepper-value {
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .tv-stepper-value strong {
+    font-size: clamp(2.4rem, 4vw, 4.5rem);
+    font-weight: 950;
+    line-height: 0.9;
+  }
+
+  .tv-main-actions,
+  .tv-action-dock {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .tv-primary-action {
+    background: #e4c764;
+    color: #11140d;
+  }
+
+  .tv-muted-action {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .tv-danger-action {
+    background: rgba(127, 29, 29, 0.55);
+    color: #fee2e2;
+  }
+
+  .tv-game-top {
+    justify-content: space-between;
+  }
+
+  .tv-level-pill {
+    border-radius: 999px;
+    background: rgba(228, 199, 100, 0.18);
+    color: #ffe9a3;
+    padding: 0.72rem 1.2rem;
+    font-size: clamp(1.1rem, 1.8vw, 2rem);
+    font-weight: 950;
+  }
+
+  .tv-level-pill-break {
+    background: rgba(16, 185, 129, 0.18);
+    color: #a7f3d0;
+  }
+
+  .tv-title-block {
+    text-align: right;
+  }
+
+  .tv-title-block span {
+    display: block;
+    color: rgba(255, 247, 223, 0.56);
+    font-size: clamp(0.9rem, 1.2vw, 1.15rem);
+    font-weight: 800;
+  }
+
+  .tv-title-block strong {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: clamp(1.4rem, 2.2vw, 2.5rem);
+    font-weight: 950;
+  }
+
+  .tv-time-stage {
+    display: grid;
+    place-items: center;
+    gap: 0.8rem;
+    min-height: 0;
+  }
+
+  .tv-time-value {
+    color: #fff7df;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: clamp(7rem, 19vw, 19rem);
+    font-weight: 950;
+    line-height: 0.82;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tv-time-danger {
+    color: #ff8a8a;
+  }
+
+  .tv-progress-wide {
+    width: min(72rem, 84vw);
+  }
+
+  .tv-blind-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1rem;
+  }
+
+  .tv-blind-panel {
+    min-height: 8.8rem;
+    padding: 1.1rem 1.25rem;
+    text-align: center;
+  }
+
+  .tv-blind-panel strong {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: clamp(2.1rem, 4.2vw, 5rem);
+    font-weight: 950;
+    line-height: 0.92;
+  }
+
+  .tv-blind-panel-strong strong {
+    color: #ffe9a3;
+  }
+
+  .tv-action-dock {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .tv-finished-screen {
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+  }
+
+  .tv-finished-card {
+    display: grid;
+    width: min(44rem, 76vw);
+    place-items: center;
+    gap: 1.25rem;
+    padding: 3rem;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .tv-start-screen {
+      grid-template-columns: 1fr;
+      overflow: auto;
+    }
+
+    .tv-hero-panel {
+      min-height: auto;
+    }
+
+    .tv-time-value {
+      font-size: clamp(5rem, 18vw, 10rem);
+    }
+  }
+
+  /* TV v2: 独立电视操作流 */
+  .is-tv-app {
+    overflow: hidden;
+    color: #f7efe2;
+    font-family: "DIN Condensed", "Avenir Next Condensed", "Avenir Next",
+      "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-color: #07100e;
+    background-image:
+      linear-gradient(120deg, rgba(16, 34, 30, 0.96), rgba(6, 12, 13, 0.98)),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.028) 0,
+        rgba(255, 255, 255, 0.028) 1px,
+        transparent 1px,
+        transparent 42px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.018) 0,
+        rgba(255, 255, 255, 0.018) 1px,
+        transparent 1px,
+        transparent 42px
+      );
+  }
+
+  .is-tv-app * {
+    letter-spacing: 0;
+  }
+
+  .tv-shell {
+    --tv-accent: #e4c764;
+    box-sizing: border-box;
+    min-height: 100vh;
+    width: 100vw;
+    color: #f7efe2;
+  }
+
+  .tv-screen {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 1.15rem;
+    height: 100vh;
+    overflow: hidden;
+    padding: 1.65rem 1.85rem;
+  }
+
+  .tv-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 5.2rem;
+    border-radius: 14px;
+    background: rgba(12, 22, 21, 0.94);
+    backdrop-filter: blur(18px) saturate(112%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    padding: 0.9rem 1.15rem;
+  }
+
+  .tv-topbar h2,
+  .tv-brand-row h1,
+  .tv-finished-card h1 {
+    margin: 0.15rem 0 0;
+    color: #fff5dc;
+    font-size: 3.15rem;
+    font-weight: 950;
+    line-height: 0.92;
+  }
+
+  .tv-topbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.8rem;
+    text-align: right;
+  }
+
+  .tv-topbar-right > span,
+  .tv-kicker,
+  .tv-panel-title,
+  .tv-current-preview span,
+  .tv-metric span,
+  .tv-stepper-copy span,
+  .tv-blind-panel span,
+  .tv-status-strip span,
+  .tv-control-hero span {
+    color: rgba(247, 239, 226, 0.58);
+    font-size: 0.95rem;
+    font-weight: 850;
+    line-height: 1.15;
+  }
+
+  .tv-setup-layout,
+  .tv-live-layout,
+  .tv-controls-layout {
+    display: grid;
+    min-height: 0;
+    gap: 1.15rem;
+  }
+
+  .tv-setup-layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(560px, 1.08fr);
+  }
+
+  .tv-feature-panel,
+  .tv-config-panel,
+  .tv-timer-stage,
+  .tv-blind-panel,
+  .tv-control-hero,
+  .tv-finished-card {
+    border-radius: 18px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0)),
+      rgba(11, 23, 22, 0.92);
+    backdrop-filter: blur(18px) saturate(115%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+  }
+
+  .tv-feature-panel {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 1.55rem;
+  }
+
+  .tv-config-panel {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    gap: 0.85rem;
+    overflow: hidden;
+    padding: 1.05rem;
+  }
+
+  .tv-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .tv-brand-mark {
+    display: grid;
+    height: 4.7rem;
+    width: 4.7rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--tv-accent);
+    color: #151712;
+  }
+
+  .tv-current-preview {
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.065);
+    padding: 1.2rem;
+  }
+
+  .tv-current-preview strong {
+    display: block;
+    margin-top: 0.45rem;
+    color: #fff5dc;
+    font-size: 4.2rem;
+    font-weight: 950;
+    line-height: 0.9;
+  }
+
+  .tv-current-preview em {
+    display: block;
+    margin-top: 0.55rem;
+    color: var(--tv-accent);
+    font-size: 2.55rem;
+    font-style: normal;
+    font-weight: 950;
+    line-height: 0.92;
+  }
+
+  .tv-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .tv-metric {
+    min-height: 6.8rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.9rem;
+  }
+
+  .tv-metric strong {
+    display: block;
+    margin-top: 0.35rem;
+    color: #fff5dc;
+    font-size: 2.15rem;
+    font-weight: 950;
+    line-height: 1;
+  }
+
+  .tv-panel-title {
+    padding: 0 0.2rem;
+  }
+
+  .tv-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .tv-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 4.55rem;
+    border: 0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.088);
+    color: #fff5dc;
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1;
+    outline: 0 solid transparent;
+    box-shadow: none;
+    overflow: visible;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      outline-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .tv-button:disabled {
+    opacity: 0.35;
+  }
+
+  .tv-button:focus,
+  .tv-button:focus-visible,
+  .tv-button[data-tv-selected="true"],
+  .tv-structure-row:focus,
+  .tv-structure-row:focus-visible,
+  .tv-structure-row[data-tv-selected="true"] {
+    background: var(--tv-accent);
+    color: #11140d;
+    outline: 5px solid rgba(255, 247, 223, 0.94);
+    outline-offset: 4px;
+    box-shadow: none;
+    transform: scale(1.025);
+  }
+
+  .tv-button[data-tv-selected="true"]::after,
+  .tv-structure-row[data-tv-selected="true"]::after {
+    content: "OK";
+    position: absolute;
+    right: 0.6rem;
+    top: -0.55rem;
+    display: grid;
+    min-width: 2.25rem;
+    height: 1.35rem;
+    place-items: center;
+    border-radius: 999px;
+    background: #fff7df;
+    color: #11140d;
+    font-size: 0.72rem;
+    font-weight: 950;
+    line-height: 1;
+    box-shadow: none;
+  }
+
+  .tv-primary-action {
+    background: var(--tv-accent);
+    color: #11140d;
+  }
+
+  .tv-muted-action {
+    background: rgba(255, 255, 255, 0.088);
+  }
+
+  .tv-danger-action {
+    background: rgba(125, 35, 35, 0.78);
+    color: #ffe1dd;
+  }
+
+  .tv-button-active {
+    background: rgba(228, 199, 100, 0.22);
+    color: #fff0bd;
+  }
+
+  .tv-preset-card {
+    min-height: 6.2rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.85rem;
+    text-align: left;
+  }
+
+  .tv-preset-card strong {
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  .tv-preset-card span {
+    color: rgba(247, 239, 226, 0.58);
+    font-size: 0.78rem;
+    font-weight: 750;
+    line-height: 1.2;
+  }
+
+  .tv-preset-card[data-tv-selected="true"] span,
+  .tv-button-active[data-tv-selected="true"] span {
+    color: rgba(17, 20, 13, 0.72);
+  }
+
+  .tv-config-list {
+    display: grid;
+    min-height: 0;
+    gap: 0.62rem;
+  }
+
+  .tv-stepper-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 0.65rem;
+    min-height: 5.45rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.058);
+    padding: 0.65rem;
+  }
+
+  .tv-stepper-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 0.35rem;
+  }
+
+  .tv-stepper-copy strong {
+    margin-top: 0.18rem;
+    color: #fff5dc;
+    font-size: 2rem;
+    font-weight: 950;
+    line-height: 1;
+  }
+
+  .tv-stepper-copy em {
+    margin-top: 0.25rem;
+    color: rgba(247, 239, 226, 0.5);
+    font-size: 0.92rem;
+    font-style: normal;
+    font-weight: 750;
+    line-height: 1.1;
+  }
+
+  .tv-stepper-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 4.65rem);
+    gap: 0.52rem;
+  }
+
+  .tv-square-button {
+    aspect-ratio: 1 / 1;
+    min-height: 4.65rem;
+    width: 4.65rem;
+  }
+
+  .tv-action-row,
+  .tv-action-dock {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .tv-action-row-setup {
+    grid-template-columns: 1.35fr 1fr 1fr;
+  }
+
+  .tv-live-screen {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .tv-live-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 0.32fr);
+  }
+
+  .tv-timer-stage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0;
+    padding: 1.25rem;
+  }
+
+  .tv-timer-stage-break {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0)),
+      rgba(8, 32, 27, 0.95);
+  }
+
+  .tv-status-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tv-status-strip strong,
+  .tv-control-hero em {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--tv-accent);
+    padding: 0.42rem 0.72rem;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 950;
+    line-height: 1;
+  }
+
+  .tv-time-value {
+    display: grid;
+    place-items: center;
+    color: #fff7df;
+    font-family: "DIN Condensed", "Avenir Next Condensed", "Menlo", monospace;
+    font-size: 13.2rem;
+    font-weight: 950;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.82;
+  }
+
+  .tv-time-danger {
+    color: #ff8a77;
+  }
+
+  .tv-progress-wide {
+    width: 100%;
+  }
+
+  .tv-live-side {
+    display: grid;
+    min-height: 0;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.15rem;
+  }
+
+  .tv-blind-panel {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.05rem;
+    text-align: center;
+  }
+
+  .tv-blind-panel strong {
+    display: block;
+    margin-top: 0.42rem;
+    color: #fff5dc;
+    font-size: 2.8rem;
+    font-weight: 950;
+    line-height: 0.92;
+  }
+
+  .tv-blind-panel-strong strong {
+    color: var(--tv-accent);
+    font-size: 3.25rem;
+  }
+
+  .tv-blind-panel em {
+    display: block;
+    margin-top: 0.65rem;
+    color: rgba(247, 239, 226, 0.62);
+    font-size: 1.15rem;
+    font-style: normal;
+    font-weight: 850;
+    line-height: 1;
+  }
+
+  .tv-action-dock {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tv-compact-button {
+    min-height: 3.9rem;
+    min-width: 9.5rem;
+    padding: 0 1.05rem;
+    font-size: 1.18rem;
+  }
+
+  .tv-controls-layout {
+    grid-template-columns: minmax(360px, 0.36fr) minmax(0, 1fr);
+  }
+
+  .tv-control-hero {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.45rem;
+  }
+
+  .tv-control-hero strong {
+    margin-top: 0.65rem;
+    color: #fff7df;
+    font-family: "DIN Condensed", "Avenir Next Condensed", "Menlo", monospace;
+    font-size: 6.8rem;
+    font-weight: 950;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.86;
+  }
+
+  .tv-control-hero em {
+    width: fit-content;
+    margin-top: 1rem;
+  }
+
+  .tv-control-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.72rem;
+    min-height: 0;
+  }
+
+  .tv-control-tile {
+    min-height: 8.1rem;
+    flex-direction: column;
+    font-size: 1.35rem;
+  }
+
+  .tv-structure-screen {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .tv-structure-list {
+    display: grid;
+    align-content: start;
+    gap: 0.58rem;
+    min-height: 0;
+    overflow: auto;
+    padding: 0.2rem 0.35rem 1.2rem;
+    scroll-behavior: smooth;
+  }
+
+  .tv-structure-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.2rem minmax(0, 1fr) 8rem;
+    align-items: center;
+    min-height: 5.6rem;
+    border: 0;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff5dc;
+    outline: 0 solid transparent;
+    padding: 0.72rem 1rem;
+    text-align: left;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      outline-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .tv-structure-row-active {
+    background: rgba(228, 199, 100, 0.18);
+  }
+
+  .tv-structure-row-break {
+    background: rgba(22, 142, 112, 0.16);
+  }
+
+  .tv-structure-index {
+    display: grid;
+    height: 3.6rem;
+    width: 3.6rem;
+    place-items: center;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--tv-accent);
+    font-size: 1.7rem;
+    font-weight: 950;
+    line-height: 1;
+  }
+
+  .tv-structure-main {
+    min-width: 0;
+  }
+
+  .tv-structure-main strong {
+    display: block;
+    overflow: hidden;
+    color: #fff5dc;
+    font-size: 2.15rem;
+    font-weight: 950;
+    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tv-structure-main em {
+    display: block;
+    margin-top: 0.25rem;
+    color: rgba(247, 239, 226, 0.54);
+    font-size: 0.95rem;
+    font-style: normal;
+    font-weight: 800;
+  }
+
+  .tv-structure-duration {
+    justify-self: end;
+    color: rgba(247, 239, 226, 0.62);
+    font-size: 1.25rem;
+    font-weight: 950;
+  }
+
+  .tv-structure-row[data-tv-selected="true"] .tv-structure-index,
+  .tv-structure-row[data-tv-selected="true"] .tv-structure-main strong,
+  .tv-structure-row[data-tv-selected="true"] .tv-structure-main em,
+  .tv-structure-row[data-tv-selected="true"] .tv-structure-duration {
+    color: #11140d;
+  }
+
+  .tv-finished-screen {
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+  }
+
+  .tv-finished-card {
+    display: grid;
+    width: min(42rem, 78vw);
+    place-items: center;
+    gap: 1.2rem;
+    padding: 2.6rem;
+    text-align: center;
+  }
+
+  @media (max-height: 820px) {
+    .tv-screen {
+      gap: 0.8rem;
+      padding: 1rem 1.2rem;
+    }
+
+    .tv-topbar {
+      min-height: 4.4rem;
+    }
+
+    .tv-topbar h2,
+    .tv-brand-row h1,
+    .tv-finished-card h1 {
+      font-size: 2.55rem;
+    }
+
+    .tv-current-preview strong {
+      font-size: 3.2rem;
+    }
+
+    .tv-current-preview em {
+      font-size: 2rem;
+    }
+
+    .tv-time-value {
+      font-size: 10.4rem;
+    }
+
+    .tv-control-hero strong {
+      font-size: 5.25rem;
+    }
+
+    .tv-button {
+      min-height: 3.9rem;
+      font-size: 1.2rem;
+    }
+
+    .tv-control-tile {
+      min-height: 6.45rem;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .tv-screen {
+      overflow: auto;
+    }
+
+    .tv-setup-layout,
+    .tv-live-layout,
+    .tv-controls-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .tv-preset-grid,
+    .tv-action-dock,
+    .tv-control-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }
 

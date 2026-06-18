@@ -5,8 +5,12 @@ export type IconName =
   | "check"
   | "close"
   | "clock"
+  | "chevronLeft"
+  | "chevronRight"
   | "history"
   | "list"
+  | "minus"
+  | "mute"
   | "pause"
   | "play"
   | "plus"
@@ -15,7 +19,8 @@ export type IconName =
   | "skip"
   | "spade"
   | "trash"
-  | "trophy";
+  | "trophy"
+  | "volume";
 
 interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   name: IconName;
@@ -33,10 +38,14 @@ const strokePaths: Partial<Record<IconName, string[]>> = {
     "M15 4v1.5",
   ],
   check: ["M5 12.5l4 4L19 6.5"],
+  chevronLeft: ["M15 6l-6 6 6 6"],
+  chevronRight: ["M9 6l6 6-6 6"],
   close: ["M6 6l12 12", "M18 6L6 18"],
   clock: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l3 2"],
   history: ["M3 12a9 9 0 1 0 3-6.7", "M3 4v5h5", "M12 7v5l3 2"],
   list: ["M8 6h12", "M8 12h12", "M8 18h12", "M4 6h.01", "M4 12h.01", "M4 18h.01"],
+  minus: ["M5 12h14"],
+  mute: ["M11 5 6 9H3v6h3l5 4V5Z", "M19 9l-6 6", "M13 9l6 6"],
   pause: ["M8 6v12", "M16 6v12"],
   play: ["M8 5v14l11-7L8 5Z"],
   plus: ["M12 5v14", "M5 12h14"],
@@ -55,6 +64,7 @@ const strokePaths: Partial<Record<IconName, string[]>> = {
     "M9 20h6",
     "M10 16h4",
   ],
+  volume: ["M11 5 6 9H3v6h3l5 4V5Z", "M15.5 8.5a5 5 0 0 1 0 7", "M18.5 5.5a9 9 0 0 1 0 13"],
 };
 
 const filledPaths: Partial<Record<IconName, string[]>> = {
